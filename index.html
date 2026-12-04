@@ -236,6 +236,13 @@ div.bar-row { cursor: default; }
 .wlist li + li { border-top: 1px solid var(--line); }
 .witem { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; width: 100%; text-align: left; background: none; border: 0; padding: 10px 18px; cursor: pointer; }
 .witem:hover { background: var(--surface-2); }
+details.wdet > summary { list-style: none; }
+details.wdet > summary::-webkit-details-marker { display: none; }
+details.wdet[open] > summary { background: var(--surface-2); }
+.wfull { padding: 6px 18px 14px; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.wfull .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.wfull .acts button { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--ink); font: inherit; font-size: 13px; }
+.wfull .acts button.on { border-color: var(--accent); }
 .witem .meta { font-size: 12px; color: var(--muted); grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .witem .ref { font-weight: 600; font-size: 14.5px; }
 .witem .res { grid-column: 1 / -1; color: var(--ink-2); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -423,7 +430,7 @@ document.getElementById("btn-topo").addEventListener("click", () => {
 });
 </script>
 <div class="canto">
-  <div class="autoria" title="Painel DOM Maricá · versão 1.16 (experimental)">desenvolvido por <b>Daniel Campos</b> <span class="versao">v1.16</span></div>
+  <div class="autoria" title="Painel DOM Maricá · versão 1.17 (experimental)">desenvolvido por <b>Daniel Campos</b> <span class="versao">v1.17</span></div>
   <div class="cfg">
     <button class="btn-tema" id="btn-cfg" type="button" title="Configurações" aria-label="Configurações" aria-haspopup="menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -624,7 +631,7 @@ document.getElementById("btn-topo").addEventListener("click", () => {
         informações com a mesma finalidade pública que justificou sua publicação.</p>
       <p><b>Achou um erro? Tem uma ideia?</b> Críticas e sugestões são muito bem-vindas: cada uma delas deixa o
         estagiário um pouco mais esperto.</p>
-      <p class="credito">Desenvolvido por <b>Daniel Campos</b> · <span class="versao">v1.16</span> · Painel DOM Maricá</p>
+      <p class="credito">Desenvolvido por <b>Daniel Campos</b> · <span class="versao">v1.17</span> · Painel DOM Maricá</p>
     </div>
   </footer>
 </div>
@@ -882,7 +889,7 @@ function ementaAto(a) {
       return encurtar((quem ? quem + " — " : "") + casoFrase(semExtenso(a.resumo)));
   }
   // tira o número e a data do cabeçalho: "DECRETO Nº 589, DE 19 DE OUTUBRO DE 2026", "PORTARIA CCC N.º 629, DE …"
-  t = t.replace(/^.{0,40}?\bN\.?\s*[º°o]?\.?\s*[\d.]+(?:\/\d+)*(?:\/[A-Z]+)?,?(?:\s*,?\s*DE\s+\d{1,2}\s*(?:DE\s+)?[A-ZÇa-zç]+\s+DE\s+\d{4})?\.?\s*/i, "");
+  t = t.replace(/^.{0,40}?\bN\.?\s*[º°o]?\.?\s*[\d.]+(?:\/\d+)*(?:\/[A-Z]+)?(?:\s*[–\-]?\s*(?!DE\b)[A-Z]{2,4}\b)?,?(?:\s*,?\s*DE\s+\d{1,2}\s*(?:DE\s+)?[A-ZÇa-zç]+\s+DE\s+\d{4})?\.?\s*/i, "");
   const preambulo = /\s(?=CONSIDERANDO|O PREFEITO|A PREFEITA|O POVO|O PRESIDENTE|A PRESIDENTE|O SECRET|A SECRET|O DIRETOR|A DIRETORA|O CONTROLADOR|A CONTROLADORA|DECRETA|RESOLVE|Art\.?\s*1)/i;
   const cabeca = t.split(preambulo)[0];
   // ementa em caixa alta ("INSTITUI…", "DESIGNA…") vale; senão, o primeiro artigo depois do RESOLVE/DECRETA
@@ -1469,10 +1476,21 @@ function renderAcompanhamento() {
   const SEL = acompIds().map(infoOrg);
   document.getElementById("sec-acomp").hidden = !(DESTAQUES.length || ORGAOS.length);
   document.getElementById("acomp-resumo").textContent = SEL.length ? `${plural(SEL.length, "órgão acompanhado", "órgãos acompanhados")}.` : "Nenhum órgão escolhido.";
-  const item = (a, e) => `<li><button class="witem" data-id="${a.id}" data-ed="${e ? (e.chave || chave(e)) : ""}">
-      <span class="meta">${e ? `<span>${esc(rotulo(e))} · ${new Date(e.data + "T12:00:00").toLocaleDateString("pt-BR")}</span>` : ""}<span>${esc(a.categoria)}</span>${a.orgao ? `<span>${esc(a.orgao)}</span>` : ""}</span>
-      <span class="ref">${esc(a.ref)}</span><span class="money">${a.valor ? brl(a.valor) : ""}</span>
-      <span class="res">${esc(ementaAto(a))}</span></button></li>`;
+  // cada publicação abre as mesmas opções da lista de atos (DOM original, salvar, texto completo)
+  const item = (a, e) => {
+    const k = e ? (e.chave || chave(e)) : chave(ED), ser = e && e.serie === "JOM" ? "JOM" : "DOM";
+    const salvo = estaSalvo(k, a.id);
+    return `<li><details class="wdet">
+      <summary class="witem">
+        <span class="meta">${e ? `<span>${esc(rotulo(e))} · ${new Date(e.data + "T12:00:00").toLocaleDateString("pt-BR")}</span>` : ""}<span>${esc(a.categoria)}</span>${a.orgao ? `<span>${esc(a.orgao)}</span>` : ""}</span>
+        <span class="ref">${esc(a.ref)}</span><span class="money">${a.valor ? brl(a.valor) : ""}</span>
+        <span class="res">${esc(ementaAto(a))}</span></summary>
+      <div class="wfull"><div class="acts">
+        <button class="btn-dom" data-dom="${esc(k)}" data-id="${a.id}">Abrir ${ser} original${a.pagina ? " (pág. " + a.pagina + ")" : ""}</button>
+        <button data-ver="${esc(k)}" data-id="${a.id}">Ver na lista de atos</button>
+        <button data-salvar="${esc(k)}" data-id="${a.id}" class="${salvo ? "on" : ""}">${salvo ? "★ Salvo" : "☆ Salvar"}</button></div>
+        ${e ? "" : `<div class="full-corpo" data-id="${a.id}"></div>`}</div></details></li>`;
+  };
   el.innerHTML = (SEL.length ? "" : `<p class="wempty">Use “Escolher órgãos” para acompanhar uma secretaria, autarquia ou conselho.</p>`) + SEL.map(d => {
     const pub = ED.atos.filter(a => temMarca(a, d.id, "publicado"));
     const men = ED.atos.filter(a => temMarca(a, d.id, "mencao"));
@@ -1490,7 +1508,10 @@ function renderAcompanhamento() {
         ${pub.length || men.length ? `<button data-marca="${esc(d.id)}">${extra ? "Ver todos os " + (pub.length + men.length) + " atos" : "Ver na lista de atos"}</button>` : ""}</div>
     </article>`;
   }).join("");
-  const ligarItens = () => el.querySelectorAll(".witem").forEach(b => b.onclick = () => irPara(b.dataset.ed || chave(ED), b.dataset.id));
+  const ligarItens = () => {
+    ligarAcoes(el);
+    el.querySelectorAll("details.wdet").forEach(d => d.ontoggle = () => { if (d.open) montarCorpo(d); });
+  };
   ligarItens();
   if (NO_SERVIDOR) SEL.forEach(async d => {
     if (!doServidor(d.id)) return historicoBusca(d, el, item, ligarItens);
@@ -1946,7 +1967,7 @@ document.getElementById("m-copiar").onclick = async () => {
 renderSalvos();
 
 // ---------- status da atualização e verificação manual ----------
-const STATUS0 = {"em_andamento": false, "inicio": "2026-12-04T15:00:04-03:00", "origem": "agendada", "ultima_verificacao": "2026-12-04T15:00:57-03:00", "resultado": "nada_novo", "erro": "", "novas": [], "painel_ok": true, "proxima": "2026-12-04T17:00:00.0000000-03:00", "faltantes": []};
+const STATUS0 = {"em_andamento": false, "inicio": "2026-12-04T15:21:07-03:00", "origem": "ao abrir o painel", "ultima_verificacao": "2026-12-04T15:23:24-03:00", "resultado": "nada_novo", "erro": "", "novas": [], "painel_ok": true, "proxima": "2026-12-04T17:00:00.0000000-03:00", "faltantes": []};
 const SERVIDOR = false;
 const URL_SERVIDOR = "http://127.0.0.1:8766/";
 let stAtual = STATUS0, verificacaoNaCarga = STATUS0.ultima_verificacao || "", pedidoManual = false;
